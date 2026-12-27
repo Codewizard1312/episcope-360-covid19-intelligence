@@ -1,0 +1,5 @@
+﻿# Preserve exact byte checksums across Windows and Linux
+*.twb -text
+*.twbx binary
+*.hyper binary
+*.png binary
