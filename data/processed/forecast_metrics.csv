@@ -1,0 +1,16 @@
+Target,Model,Train_Weeks,Test_Weeks,Training_Cutoff,Latest_Observation,MAE,RMSE,WAPE_Pct,MASE,MAPE_Pct,PI_95_Coverage_Pct,RollingCV_MAE_8w,RollingCV_RMSE_8w,Is_Best_Model
+Global Weekly Cases,Naive,336,26,2026-06-07,2026-12-06,17328.96,24953.79,80.56,0.036,67.83,88.5,10836.29,14825.19,False
+Global Weekly Cases,Seasonal Naive (52w),336,26,2026-06-07,2026-12-06,20623.69,26921.92,95.88,0.043,184.62,100.0,17798.92,21463.23,False
+Global Weekly Cases,Moving Average (4w),336,26,2026-06-07,2026-12-06,17592.96,25137.84,81.79,0.036,69.86,100.0,11673.81,15605.14,False
+Global Weekly Cases,Holt Exponential Smoothing,336,26,2026-06-07,2026-12-06,17433.41,25054.94,81.04,0.036,68.38,100.0,10803.08,14773.5,False
+Global Weekly Cases,"ARIMA(2,1,2)",336,26,2026-06-07,2026-12-06,9986.0,18766.73,46.42,0.021,39.09,100.0,9892.2,13609.46,True
+Global Weekly Deaths,Naive,336,26,2026-06-07,2026-12-06,102.27,138.68,62.79,0.047,49.02,100.0,57.25,65.85,False
+Global Weekly Deaths,Seasonal Naive (52w),336,26,2026-06-07,2026-12-06,235.23,266.01,144.42,0.108,241.34,100.0,232.67,241.81,False
+Global Weekly Deaths,Moving Average (4w),336,26,2026-06-07,2026-12-06,95.08,126.6,58.37,0.044,51.4,100.0,62.17,70.11,True
+Global Weekly Deaths,Holt Exponential Smoothing,336,26,2026-06-07,2026-12-06,100.22,136.04,61.53,0.046,48.74,100.0,57.51,66.1,False
+Global Weekly Deaths,"ARIMA(2,1,2)",336,26,2026-06-07,2026-12-06,102.16,138.43,62.72,0.047,49.19,100.0,56.99,65.78,False
+India Weekly Cases,Naive,336,26,2026-06-07,2026-12-06,0.0,0.0,,0.0,,100.0,0.0,0.0,True
+India Weekly Cases,Seasonal Naive (52w),336,26,2026-06-07,2026-12-06,120.04,341.44,,0.004,,100.0,37.42,44.28,False
+India Weekly Cases,Moving Average (4w),336,26,2026-06-07,2026-12-06,0.0,0.0,,0.0,,100.0,0.0,0.0,False
+India Weekly Cases,Holt Exponential Smoothing,336,26,2026-06-07,2026-12-06,0.0,0.0,,0.0,,100.0,0.0,0.0,False
+India Weekly Cases,"ARIMA(2,1,2)",336,26,2026-06-07,2026-12-06,0.02,0.03,,0.0,,100.0,0.0,0.0,False

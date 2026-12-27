@@ -1,0 +1,18 @@
+Check_ID,Category,Check_Name,Dataset,Metric_Value,Threshold,Status,Details
+DQ-01,Schema,Required WHO Columns Present,WHO Weekly (Refreshed),8/8,8/8 present,PASS,All canonical WHO columns exist.
+DQ-02,Uniqueness,"Duplicate (Date, Country) Keys",WHO Weekly (Refreshed),0,0 duplicates,PASS,Primary grain uniqueness verified across all entities and reporting weeks.
+DQ-03,Timeliness & Cadence,Consistent Weekly Reporting Intervals,WHO Weekly (Refreshed),[7] days,Exact 7-day cadence,PASS,362 reporting weeks from 2020-01-05 to 2026-12-06.
+DQ-04,Reconciliation,Cumulative Cases = SUM(New Cases),WHO Weekly (Refreshed),Diff = 0,Diff = 0,PASS,"Snapshot 779,835,441 vs summed weekly incident 779,835,441."
+DQ-05,Reconciliation,Cumulative Deaths = SUM(New Deaths),WHO Weekly (Refreshed),Diff = 0,Diff = 0,PASS,"Snapshot 7,120,217 vs summed weekly incident 7,120,217."
+DQ-06,Reconciliation,Per-Country Cumulative Integrity,WHO Weekly (Refreshed),"Cases=0, Deaths=0",0 mismatches,PASS,Chronological reconciliation across every reporting entity.
+DQ-07,Completeness,Non-Null Cumulative Totals,WHO Weekly (Refreshed),"Cases NULL=0, Deaths NULL=0",0 NULLs,PASS,Cumulative fields fully populated.
+DQ-08,Completeness,Missing Weekly New_cases (Preserved as NULL),WHO Weekly (Refreshed),"33,256 (38.3%)",Disclose unreported weeks,WARN,Blank WHO weeks preserved as NULL without silent zero-fill.
+DQ-09,Completeness,Missing Weekly New_deaths (Preserved as NULL),WHO Weekly (Refreshed),"48,841 (56.2%)",Disclose unreported weeks,WARN,Unreported death weeks preserved as NULL.
+DQ-10,Adjustments,Negative Retrospective Adjustments Preserved,WHO Weekly (Refreshed),"Cases=18, Deaths=13",Preserved & flagged,WARN,Official WHO negative corrections preserved without clipping.
+DQ-11,Classification,Blank WHO_region Values Mapped Cleanly,WHO Weekly (Refreshed),"18 entities (6,516 rows)",0 unmapped,WARN,Mapped to 'Unassigned / Territory' in WHO_region_clean.
+DQ-12,Classification,International Conveyances Flagged,WHO Weekly (Refreshed),6 entities (XX*),Excluded from country ranks,PASS,Retained for global totals; flagged for ranking exclusion.
+DQ-13,Encoding,Upstream UTF-8 U+FFFD Repair,WHO Weekly (Refreshed),"5 repaired, 0 left",0 U+FFFD remaining,PASS,"Repaired BL, CW, CI, RE, TR diacritics from upstream WHO CSV."
+DQ-14,Enrichment,World Bank Population Match (ISO-2),World Bank SP.POP.TOTL,214/240 (89.2%),≥ 85% coverage,PASS,"Unmatched entities are minor territories, Holy See & XX* conveyances (kept NULL)."
+DQ-15,Surveillance,Reporting Completeness Shift,WHO Weekly (Refreshed),2021=93.2% vs 2026=27.9%,Disclose if drop > 25pp,WARN,Post-2023 declines reflect both epidemiology and reduced surveillance reporting.
+DQ-16,Baseline,Original Hyper Snapshot Integrity,Original Daily Hyper,"234,867 rows",Preserved & reconciled,PASS,Preserved untouched (2020-01-03 to 2022-09-19).
+DQ-17,Validity,Non-Negative Cumulative Totals,WHO Weekly (Refreshed),0,0 negative,PASS,All cumulative counts are >= 0.

@@ -1,0 +1,390 @@
+{
+  "generated_utc": "2026-12-27T08:00:24.670292+00:00",
+  "sources": {
+    "original_hyper": {
+      "file": "WHO-COVID-19-global-data.hyper",
+      "sha256": "EA9F4B15AA1D38613BF6B20C446079842B19646BD2D39D7F0ACFBC1E1E274247",
+      "size_bytes": 3211264,
+      "row_count": 234867,
+      "distinct_countries": 237,
+      "min_date": "2020-01-03",
+      "max_date": "2022-09-19",
+      "unique_dates": 991,
+      "cadence": "Daily (1-day interval)",
+      "total_cases": 609247113,
+      "total_deaths": 6503894,
+      "reconciled_cases": true,
+      "reconciled_deaths": true,
+      "negative_new_cases": 73,
+      "negative_new_deaths": 27,
+      "zero_new_cases": 83781,
+      "india_cases": 44539046,
+      "india_deaths": 528355,
+      "schema_info": {
+        "public": {},
+        "Extract": {
+          "Extract": {
+            "row_count": 234867,
+            "columns": [
+              {
+                "name": "Date_reported",
+                "type": "DATE",
+                "nullability": "Nullability.NULLABLE"
+              },
+              {
+                "name": "Country_code",
+                "type": "TEXT",
+                "nullability": "Nullability.NULLABLE"
+              },
+              {
+                "name": "Country",
+                "type": "TEXT",
+                "nullability": "Nullability.NULLABLE"
+              },
+              {
+                "name": "WHO_region",
+                "type": "TEXT",
+                "nullability": "Nullability.NULLABLE"
+              },
+              {
+                "name": "New_cases",
+                "type": "BIG_INT",
+                "nullability": "Nullability.NULLABLE"
+              },
+              {
+                "name": "Cumulative_cases",
+                "type": "BIG_INT",
+                "nullability": "Nullability.NULLABLE"
+              },
+              {
+                "name": "New_deaths",
+                "type": "BIG_INT",
+                "nullability": "Nullability.NULLABLE"
+              },
+              {
+                "name": "Cumulative_deaths",
+                "type": "BIG_INT",
+                "nullability": "Nullability.NULLABLE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "who_weekly_csv": {
+      "url": "https://srhdpeuwpubsa.blob.core.windows.net/whdh/COVID/WHO-COVID-19-global-data.csv",
+      "license": "CC BY 4.0 (World Health Organization)",
+      "local_path": "data\\raw\\WHO-COVID-19-global-data_official_latest.csv",
+      "sha256": "BA711AB8AA644116628289F82308B120FE59BBB7FCA8EC17861CAE6EDC4E40E7",
+      "size_bytes": 4030353,
+      "row_count": 86880,
+      "distinct_entities": 240,
+      "distinct_countries_excl_conveyances": 234,
+      "min_date": "2020-01-05",
+      "max_date": "2026-12-06",
+      "unique_dates": 362,
+      "total_cases": 779835441,
+      "total_deaths": 7120217,
+      "global_cfr_pct": 0.913,
+      "encoding_fixes_applied": {
+        "BL": "Saint Barth\u00e9lemy",
+        "CW": "Cura\u00e7ao",
+        "CI": "C\u00f4te d'Ivoire",
+        "RE": "R\u00e9union",
+        "TR": "T\u00fcrkiye"
+      }
+    },
+    "world_bank_population": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2020:2025&format=json&per_page=2000",
+      "license": "CC BY 4.0 (World Bank)",
+      "matched_entities": 214,
+      "unmatched_entities": 26
+    }
+  },
+  "dq_summary": {
+    "PASS": 12,
+    "WARN": 5
+  },
+  "wave_count_total": 97,
+  "wave_count_global": 6,
+  "statistical_summary": {
+    "country_count_analyzed": 234,
+    "country_cases_median": 189095.0,
+    "country_cases_p25": 25316.25,
+    "country_cases_p75": 1273446.25,
+    "country_cases_p90": 5825494.800000004,
+    "country_deaths_median": 1736.5,
+    "cfr_min_cases_threshold": 10000,
+    "cfr_median_pct": 0.9,
+    "cfr_mad_pct": 0.532,
+    "cfr_iqr_low_pct": 0.0,
+    "cfr_iqr_high_pct": 3.603,
+    "cfr_outlier_count_iqr": 8,
+    "cross_country_pearson_r": 0.7672,
+    "cross_country_pearson_p": 2.9558402877685595e-46,
+    "cross_country_spearman_rho": 0.9406,
+    "cross_country_spearman_p": 7.195624231406567e-110,
+    "cross_country_log_pearson_r": 0.9277,
+    "global_weekly_cases_median": 220031.5,
+    "global_weekly_cases_mad": 214034.5,
+    "global_weekly_cases_iqr_high": 7994395.1,
+    "lag_correlations": [
+      {
+        "Lag_Weeks": 0,
+        "Pearson_r": 0.4597,
+        "Pearson_p": 2.5050429780043572e-20,
+        "Spearman_rho": 0.9121,
+        "Spearman_p": 1.8247429524669225e-141,
+        "N_Weeks": 362
+      },
+      {
+        "Lag_Weeks": 1,
+        "Pearson_r": 0.467,
+        "Pearson_p": 5.883780026442145e-21,
+        "Spearman_rho": 0.9086,
+        "Spearman_p": 3.195347887483679e-138,
+        "N_Weeks": 361
+      },
+      {
+        "Lag_Weeks": 2,
+        "Pearson_r": 0.4497,
+        "Pearson_p": 2.50672931910584e-19,
+        "Spearman_rho": 0.9007,
+        "Spearman_p": 1.0897710896777653e-131,
+        "N_Weeks": 360
+      },
+      {
+        "Lag_Weeks": 3,
+        "Pearson_r": 0.4225,
+        "Pearson_p": 5.631982517023212e-17,
+        "Spearman_rho": 0.8913,
+        "Spearman_p": 1.027255260400206e-124,
+        "N_Weeks": 359
+      },
+      {
+        "Lag_Weeks": 4,
+        "Pearson_r": 0.4036,
+        "Pearson_p": 1.8483994857428533e-15,
+        "Spearman_rho": 0.8787,
+        "Spearman_p": 2.2420303875217713e-116,
+        "N_Weeks": 358
+      },
+      {
+        "Lag_Weeks": 5,
+        "Pearson_r": 0.3994,
+        "Pearson_p": 4.224884354872165e-15,
+        "Spearman_rho": 0.8651,
+        "Spearman_p": 2.1831672535583665e-108,
+        "N_Weeks": 357
+      },
+      {
+        "Lag_Weeks": 6,
+        "Pearson_r": 0.3947,
+        "Pearson_p": 1.0159799405408346e-14,
+        "Spearman_rho": 0.8504,
+        "Spearman_p": 8.873492495699606e-101,
+        "N_Weeks": 356
+      }
+    ],
+    "note": "Correlation does not imply causation. Reporting anomalies reflect surveillance adjustments, not wrongdoing."
+  },
+  "hyper_extracts": {
+    "who_weekly": {
+      "path": "C:\\Users\\Ayush Bhushan\\Desktop\\B.tech CSE AIML\\Data_Analytics_Portfolio\\Tableau_projects\\Covid-19 analysis\\data\\processed\\episcope360_who_weekly.hyper",
+      "schema": "Extract",
+      "table": "Extract",
+      "row_count": 86880,
+      "columns": [
+        "Date_reported",
+        "Country_code",
+        "Country",
+        "WHO_region",
+        "New_cases",
+        "Cumulative_cases",
+        "New_deaths",
+        "Cumulative_deaths",
+        "Year",
+        "Month",
+        "WHO_region_clean",
+        "WHO_region_name",
+        "is_conveyance",
+        "is_missing_new_cases",
+        "is_missing_new_deaths",
+        "is_negative_cases_adj",
+        "is_negative_deaths_adj",
+        "Reporting_status",
+        "Population",
+        "Population_year",
+        "ISO3_code",
+        "Cases_per_100k",
+        "Deaths_per_100k",
+        "Cumulative_cases_per_100k",
+        "Cumulative_deaths_per_100k",
+        "Rolling_4w_cases",
+        "Rolling_4w_deaths",
+        "Prev_year_new_cases",
+        "Is_latest_snapshot"
+      ],
+      "size_bytes": 4194304
+    },
+    "country_stats": {
+      "path": "C:\\Users\\Ayush Bhushan\\Desktop\\B.tech CSE AIML\\Data_Analytics_Portfolio\\Tableau_projects\\Covid-19 analysis\\data\\processed\\episcope360_country_stats.hyper",
+      "schema": "Extract",
+      "table": "Extract",
+      "row_count": 240,
+      "columns": [
+        "Country_code",
+        "ISO3_code",
+        "Country",
+        "WHO_region_clean",
+        "WHO_region_name",
+        "is_conveyance",
+        "Latest_Date",
+        "Latest_Cumulative_Cases",
+        "Latest_Cumulative_Deaths",
+        "CFR_Pct",
+        "Population",
+        "Cases_per_100k",
+        "Deaths_per_100k",
+        "Global_Case_Share_Pct",
+        "Global_Death_Share_Pct",
+        "Regional_Case_Share_Pct",
+        "Regional_Death_Share_Pct",
+        "Peak_Weekly_Cases",
+        "Peak_Cases_Date",
+        "Peak_Weekly_Deaths",
+        "Peak_Deaths_Date",
+        "Peak_4w_Avg_Cases",
+        "Recent_4w_Avg_Cases",
+        "Decline_From_Peak_Pct",
+        "Last_4w_Cases",
+        "Prev_4w_Cases",
+        "Recent_4w_Change_Pct",
+        "Total_Weeks",
+        "Reported_Case_Weeks",
+        "Reported_Death_Weeks",
+        "Missing_Case_Weeks",
+        "Negative_Case_Adj_Count",
+        "Negative_Death_Adj_Count",
+        "Case_Completeness_Pct",
+        "Death_Completeness_Pct",
+        "Global_Case_Rank",
+        "Global_Death_Rank",
+        "CFR_Robust_Z",
+        "CFR_Outlier_Flag"
+      ],
+      "size_bytes": 131072
+    },
+    "waves": {
+      "path": "C:\\Users\\Ayush Bhushan\\Desktop\\B.tech CSE AIML\\Data_Analytics_Portfolio\\Tableau_projects\\Covid-19 analysis\\data\\processed\\episcope360_waves.hyper",
+      "schema": "Extract",
+      "table": "Extract",
+      "row_count": 97,
+      "columns": [
+        "Scope_Type",
+        "Scope_Name",
+        "Wave_Number",
+        "Wave_Label",
+        "Start_Date",
+        "Peak_Date",
+        "End_Date",
+        "Duration_Weeks",
+        "Peak_Weekly_Cases_Raw",
+        "Peak_Weekly_Cases_Smoothed",
+        "Peak_Death_Date",
+        "Peak_Weekly_Deaths",
+        "Wave_Total_Cases",
+        "Wave_Total_Deaths",
+        "Wave_CFR_Pct",
+        "Avg_Rise_Cases_Per_Week",
+        "Avg_Decline_Cases_Per_Week",
+        "Peak_To_Death_Lag_Weeks",
+        "Methodology"
+      ],
+      "size_bytes": 65536
+    },
+    "forecasts": {
+      "path": "C:\\Users\\Ayush Bhushan\\Desktop\\B.tech CSE AIML\\Data_Analytics_Portfolio\\Tableau_projects\\Covid-19 analysis\\data\\processed\\episcope360_forecasts.hyper",
+      "schema": "Extract",
+      "table": "Extract",
+      "row_count": 1500,
+      "columns": [
+        "Target",
+        "Model",
+        "Date",
+        "Split",
+        "Value",
+        "Lower_95",
+        "Upper_95",
+        "Training_Cutoff"
+      ],
+      "size_bytes": 65536
+    },
+    "forecast_metrics": {
+      "path": "C:\\Users\\Ayush Bhushan\\Desktop\\B.tech CSE AIML\\Data_Analytics_Portfolio\\Tableau_projects\\Covid-19 analysis\\data\\processed\\episcope360_forecast_metrics.hyper",
+      "schema": "Extract",
+      "table": "Extract",
+      "row_count": 15,
+      "columns": [
+        "Target",
+        "Model",
+        "Train_Weeks",
+        "Test_Weeks",
+        "Training_Cutoff",
+        "Latest_Observation",
+        "MAE",
+        "RMSE",
+        "WAPE_Pct",
+        "MASE",
+        "MAPE_Pct",
+        "PI_95_Coverage_Pct",
+        "RollingCV_MAE_8w",
+        "RollingCV_RMSE_8w",
+        "Is_Best_Model"
+      ],
+      "size_bytes": 65536
+    },
+    "data_quality": {
+      "path": "C:\\Users\\Ayush Bhushan\\Desktop\\B.tech CSE AIML\\Data_Analytics_Portfolio\\Tableau_projects\\Covid-19 analysis\\data\\processed\\episcope360_data_quality.hyper",
+      "schema": "Extract",
+      "table": "Extract",
+      "row_count": 17,
+      "columns": [
+        "Check_ID",
+        "Category",
+        "Check_Name",
+        "Dataset",
+        "Metric_Value",
+        "Threshold",
+        "Status",
+        "Details"
+      ],
+      "size_bytes": 65536
+    },
+    "reporting_coverage": {
+      "path": "C:\\Users\\Ayush Bhushan\\Desktop\\B.tech CSE AIML\\Data_Analytics_Portfolio\\Tableau_projects\\Covid-19 analysis\\data\\processed\\episcope360_reporting_coverage.hyper",
+      "schema": "Extract",
+      "table": "Extract",
+      "row_count": 56,
+      "columns": [
+        "Year",
+        "WHO_region_clean",
+        "Total_Records",
+        "Distinct_Entities",
+        "Cases_Reported_Rows",
+        "Deaths_Reported_Rows",
+        "Cases_Missing_Rows",
+        "Deaths_Missing_Rows",
+        "Negative_Case_Adj",
+        "Negative_Death_Adj",
+        "Weekly_Cases_Sum",
+        "Weekly_Deaths_Sum",
+        "Cases_Reporting_Pct",
+        "Deaths_Reporting_Pct"
+      ],
+      "size_bytes": 65536
+    }
+  },
+  "duckdb_path": "data\\processed\\episcope360.duckdb",
+  "duckdb_size_bytes": 6041600
+}

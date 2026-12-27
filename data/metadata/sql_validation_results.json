@@ -1,0 +1,2064 @@
+{
+  "total_queries": 48,
+  "passed": 48,
+  "failed": 0,
+  "sql_files": [
+    "01_global_analysis.sql",
+    "02_regional_analysis.sql",
+    "03_country_analysis.sql",
+    "04_india_analysis.sql",
+    "05_temporal_analysis.sql",
+    "06_wave_analysis.sql",
+    "07_statistical_analysis.sql",
+    "08_data_quality.sql",
+    "09_forecast_validation.sql"
+  ],
+  "queries": [
+    {
+      "id": "Q01",
+      "file": "01_global_analysis.sql",
+      "description": "Global snapshot totals (latest observation per country \u2014 avoids cumulative double-counting)",
+      "status": "PASS",
+      "row_count": 1,
+      "cols": [
+        "latest_date",
+        "total_entities",
+        "countries_excl_conveyances",
+        "total_reported_cases",
+        "total_reported_deaths",
+        "reported_cfr_pct"
+      ],
+      "elapsed_ms": 1253.76,
+      "sample": [
+        {
+          "latest_date": "2026-12-06T00:00:00.000",
+          "total_entities": 240,
+          "countries_excl_conveyances": 234.0,
+          "total_reported_cases": 779835441.0,
+          "total_reported_deaths": 7120217.0,
+          "reported_cfr_pct": 0.913
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "file": "01_global_analysis.sql",
+      "description": "Global weekly incident totals vs cumulative reconciliation check",
+      "status": "PASS",
+      "row_count": 1,
+      "cols": [
+        "sum_weekly_new_cases",
+        "sum_weekly_new_deaths",
+        "latest_cum_cases",
+        "latest_cum_deaths",
+        "cases_diff",
+        "deaths_diff"
+      ],
+      "elapsed_ms": 20.51,
+      "sample": [
+        {
+          "sum_weekly_new_cases": 779835441.0,
+          "sum_weekly_new_deaths": 7120217.0,
+          "latest_cum_cases": 779835441.0,
+          "latest_cum_deaths": 7120217.0,
+          "cases_diff": 0.0,
+          "deaths_diff": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "file": "01_global_analysis.sql",
+      "description": "Annual global reported cases, deaths, CFR, and reporting completeness",
+      "status": "PASS",
+      "row_count": 7,
+      "cols": [
+        "Year",
+        "weeks_observed",
+        "reported_cases",
+        "reported_deaths",
+        "cfr_pct",
+        "case_reporting_pct",
+        "death_reporting_pct"
+      ],
+      "elapsed_ms": 26.96,
+      "sample": [
+        {
+          "Year": 2020,
+          "weeks_observed": 52,
+          "reported_cases": 80316790.0,
+          "reported_deaths": 1897533.0,
+          "cfr_pct": 2.3626,
+          "case_reporting_pct": 76.36,
+          "death_reporting_pct": 58.93
+        },
+        {
+          "Year": 2021,
+          "weeks_observed": 52,
+          "reported_cases": 200297624.0,
+          "reported_deaths": 3549358.0,
+          "cfr_pct": 1.772,
+          "case_reporting_pct": 93.19,
+          "death_reporting_pct": 79.34
+        },
+        {
+          "Year": 2022,
+          "weeks_observed": 52,
+          "reported_cases": 424017189.0,
+          "reported_deaths": 1248805.0,
+          "cfr_pct": 0.2945,
+          "case_reporting_pct": 89.98,
+          "death_reporting_pct": 65.58
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "file": "01_global_analysis.sql",
+      "description": "Global peak reporting weeks (Top 10 weeks by New_cases)",
+      "status": "PASS",
+      "row_count": 10,
+      "cols": [
+        "Date_reported",
+        "cases",
+        "deaths",
+        "peak_case_rank"
+      ],
+      "elapsed_ms": 10.41,
+      "sample": [
+        {
+          "Date_reported": "2022-12-25T00:00:00.000",
+          "cases": 44236227.0,
+          "deaths": 20316.0,
+          "peak_case_rank": 1
+        },
+        {
+          "Date_reported": "2023-01-01T00:00:00.000",
+          "cases": 27732700.0,
+          "deaths": 32378.0,
+          "peak_case_rank": 2
+        },
+        {
+          "Date_reported": "2022-01-23T00:00:00.000",
+          "cases": 23541614.0,
+          "deaths": 59734.0,
+          "peak_case_rank": 3
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "file": "01_global_analysis.sql",
+      "description": "Global peak reporting weeks (Top 10 weeks by New_deaths)",
+      "status": "PASS",
+      "row_count": 10,
+      "cols": [
+        "Date_reported",
+        "cases",
+        "deaths",
+        "peak_death_rank"
+      ],
+      "elapsed_ms": 4.09,
+      "sample": [
+        {
+          "Date_reported": "2021-01-24T00:00:00.000",
+          "cases": 4227124.0,
+          "deaths": 103719.0,
+          "peak_death_rank": 1
+        },
+        {
+          "Date_reported": "2021-01-17T00:00:00.000",
+          "cases": 4853319.0,
+          "deaths": 100970.0,
+          "peak_death_rank": 2
+        },
+        {
+          "Date_reported": "2021-01-31T00:00:00.000",
+          "cases": 3735931.0,
+          "deaths": 100661.0,
+          "peak_death_rank": 3
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "file": "01_global_analysis.sql",
+      "description": "Global recent 4-week vs prior 4-week comparison",
+      "status": "PASS",
+      "row_count": 1,
+      "cols": [
+        "last_4w_cases",
+        "prev_4w_cases",
+        "cases_change_pct",
+        "last_4w_deaths",
+        "prev_4w_deaths"
+      ],
+      "elapsed_ms": 13.73,
+      "sample": [
+        {
+          "last_4w_cases": 236453.0,
+          "prev_4w_cases": 65111.0,
+          "cases_change_pct": 263.15,
+          "last_4w_deaths": 1318.0,
+          "prev_4w_deaths": 989.0
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "file": "02_regional_analysis.sql",
+      "description": "WHO regional snapshot summary and share of global totals",
+      "status": "PASS",
+      "row_count": 8,
+      "cols": [
+        "WHO_region_clean",
+        "WHO_region_name",
+        "entities",
+        "cases",
+        "deaths",
+        "cfr_pct",
+        "global_case_share_pct",
+        "global_death_share_pct",
+        "case_rank"
+      ],
+      "elapsed_ms": 9.08,
+      "sample": [
+        {
+          "WHO_region_clean": "EURO",
+          "WHO_region_name": "Europe (EURO)",
+          "entities": 55,
+          "cases": 281698642.0,
+          "deaths": 2283275.0,
+          "cfr_pct": 0.811,
+          "global_case_share_pct": 36.12,
+          "global_death_share_pct": 32.07,
+          "case_rank": 1
+        },
+        {
+          "WHO_region_clean": "WPRO",
+          "WHO_region_name": "Western Pacific (WPRO)",
+          "entities": 34,
+          "cases": 208610782.0,
+          "deaths": 421686.0,
+          "cfr_pct": 0.202,
+          "global_case_share_pct": 26.75,
+          "global_death_share_pct": 5.92,
+          "case_rank": 2
+        },
+        {
+          "WHO_region_clean": "AMRO",
+          "WHO_region_name": "Americas (AMRO)",
+          "entities": 47,
+          "cases": 193566340.0,
+          "deaths": 3075184.0,
+          "cfr_pct": 1.589,
+          "global_case_share_pct": 24.82,
+          "global_death_share_pct": 43.19,
+          "case_rank": 3
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "file": "02_regional_analysis.sql",
+      "description": "Regional annual reported cases and deaths",
+      "status": "PASS",
+      "row_count": 56,
+      "cols": [
+        "Year",
+        "WHO_region_clean",
+        "reported_cases",
+        "reported_deaths",
+        "cfr_pct"
+      ],
+      "elapsed_ms": 8.73,
+      "sample": [
+        {
+          "Year": 2020,
+          "WHO_region_clean": "AMRO",
+          "reported_cases": 34763543.0,
+          "reported_deaths": 937334.0,
+          "cfr_pct": 2.696
+        },
+        {
+          "Year": 2020,
+          "WHO_region_clean": "EURO",
+          "reported_cases": 25942568.0,
+          "reported_deaths": 598682.0,
+          "cfr_pct": 2.308
+        },
+        {
+          "Year": 2020,
+          "WHO_region_clean": "SEARO",
+          "reported_cases": 11851907.0,
+          "reported_deaths": 181931.0,
+          "cfr_pct": 1.535
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "file": "02_regional_analysis.sql",
+      "description": "Top 3 countries contributing to each WHO region",
+      "status": "PASS",
+      "row_count": 21,
+      "cols": [
+        "WHO_region_clean",
+        "Country",
+        "cases",
+        "Regional_Case_Share_Pct",
+        "rn"
+      ],
+      "elapsed_ms": 6.81,
+      "sample": [
+        {
+          "WHO_region_clean": "AFRO",
+          "Country": "South Africa",
+          "cases": 4073188.0,
+          "Regional_Case_Share_Pct": 45.0006,
+          "rn": 1
+        },
+        {
+          "WHO_region_clean": "AFRO",
+          "Country": "Ethiopia",
+          "cases": 501339.0,
+          "Regional_Case_Share_Pct": 5.5388,
+          "rn": 2
+        },
+        {
+          "WHO_region_clean": "AFRO",
+          "Country": "Zambia",
+          "cases": 349892.0,
+          "Regional_Case_Share_Pct": 3.8656,
+          "rn": 3
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "file": "02_regional_analysis.sql",
+      "description": "Regional population-normalized burden (matched World Bank countries only)",
+      "status": "PASS",
+      "row_count": 7,
+      "cols": [
+        "WHO_region_clean",
+        "matched_countries",
+        "total_population",
+        "cases_covered",
+        "cases_per_100k",
+        "deaths_per_100k"
+      ],
+      "elapsed_ms": 5.91,
+      "sample": [
+        {
+          "WHO_region_clean": "Unassigned / Territory",
+          "matched_countries": 5,
+          "total_population": 245104.0,
+          "cases_covered": 127200.0,
+          "cases_per_100k": 51896.3,
+          "deaths_per_100k": 159.9
+        },
+        {
+          "WHO_region_clean": "EURO",
+          "matched_countries": 55,
+          "total_population": 943756713.0,
+          "cases_covered": 281698642.0,
+          "cases_per_100k": 29848.7,
+          "deaths_per_100k": 241.9
+        },
+        {
+          "WHO_region_clean": "AMRO",
+          "matched_countries": 44,
+          "total_population": 1050070251.0,
+          "cases_covered": 193549111.0,
+          "cases_per_100k": 18432.0,
+          "deaths_per_100k": 292.8
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "file": "02_regional_analysis.sql",
+      "description": "Regional peak reporting week by cases",
+      "status": "PASS",
+      "row_count": 8,
+      "cols": [
+        "WHO_region_clean",
+        "peak_week",
+        "peak_weekly_cases"
+      ],
+      "elapsed_ms": 6.84,
+      "sample": [
+        {
+          "WHO_region_clean": "WPRO",
+          "peak_week": "2022-12-25T00:00:00.000",
+          "peak_weekly_cases": 42225968.0
+        },
+        {
+          "WHO_region_clean": "EURO",
+          "peak_week": "2022-01-30T00:00:00.000",
+          "peak_weekly_cases": 12296998.0
+        },
+        {
+          "WHO_region_clean": "AMRO",
+          "peak_week": "2022-01-16T00:00:00.000",
+          "peak_weekly_cases": 8421473.0
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "file": "03_country_analysis.sql",
+      "description": "Top 20 countries by cumulative reported cases (excl. conveyances)",
+      "status": "PASS",
+      "row_count": 20,
+      "cols": [
+        "Global_Case_Rank",
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Latest_Cumulative_Cases",
+        "Latest_Cumulative_Deaths",
+        "CFR_Pct",
+        "Global_Case_Share_Pct",
+        "Cases_per_100k",
+        "Deaths_per_100k"
+      ],
+      "elapsed_ms": 4.75,
+      "sample": [
+        {
+          "Global_Case_Rank": 1.0,
+          "Country_code": "US",
+          "Country": "United States of America",
+          "WHO_region_clean": "AMRO",
+          "Latest_Cumulative_Cases": 103436829.0,
+          "Latest_Cumulative_Deaths": 1241940.0,
+          "CFR_Pct": 1.2007,
+          "Global_Case_Share_Pct": 13.2639,
+          "Cases_per_100k": 30263.72,
+          "Deaths_per_100k": 363.37
+        },
+        {
+          "Global_Case_Rank": 2.0,
+          "Country_code": "CN",
+          "Country": "China",
+          "WHO_region_clean": "WPRO",
+          "Latest_Cumulative_Cases": 99381761.0,
+          "Latest_Cumulative_Deaths": 122398.0,
+          "CFR_Pct": 0.1232,
+          "Global_Case_Share_Pct": 12.7439,
+          "Cases_per_100k": 7065.46,
+          "Deaths_per_100k": 8.7
+        },
+        {
+          "Global_Case_Rank": 3.0,
+          "Country_code": "IN",
+          "Country": "India",
+          "WHO_region_clean": "SEARO",
+          "Latest_Cumulative_Cases": 45056221.0,
+          "Latest_Cumulative_Deaths": 533849.0,
+          "CFR_Pct": 1.1849,
+          "Global_Case_Share_Pct": 5.7777,
+          "Cases_per_100k": 3077.89,
+          "Deaths_per_100k": 36.47
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "file": "03_country_analysis.sql",
+      "description": "Top 20 countries by cumulative reported deaths (excl. conveyances)",
+      "status": "PASS",
+      "row_count": 20,
+      "cols": [
+        "Global_Death_Rank",
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Latest_Cumulative_Deaths",
+        "Latest_Cumulative_Cases",
+        "CFR_Pct",
+        "Global_Death_Share_Pct",
+        "Deaths_per_100k"
+      ],
+      "elapsed_ms": 3.13,
+      "sample": [
+        {
+          "Global_Death_Rank": 1.0,
+          "Country_code": "US",
+          "Country": "United States of America",
+          "WHO_region_clean": "AMRO",
+          "Latest_Cumulative_Deaths": 1241940.0,
+          "Latest_Cumulative_Cases": 103436829.0,
+          "CFR_Pct": 1.2007,
+          "Global_Death_Share_Pct": 17.4424,
+          "Deaths_per_100k": 363.37
+        },
+        {
+          "Global_Death_Rank": 2.0,
+          "Country_code": "BR",
+          "Country": "Brazil",
+          "WHO_region_clean": "AMRO",
+          "Latest_Cumulative_Deaths": 704280.0,
+          "Latest_Cumulative_Cases": 38247067.0,
+          "CFR_Pct": 1.8414,
+          "Global_Death_Share_Pct": 9.8913,
+          "Deaths_per_100k": 330.94
+        },
+        {
+          "Global_Death_Rank": 3.0,
+          "Country_code": "IN",
+          "Country": "India",
+          "WHO_region_clean": "SEARO",
+          "Latest_Cumulative_Deaths": 533849.0,
+          "Latest_Cumulative_Cases": 45056221.0,
+          "CFR_Pct": 1.1849,
+          "Global_Death_Share_Pct": 7.4977,
+          "Deaths_per_100k": 36.47
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "file": "03_country_analysis.sql",
+      "description": "Top 15 countries by reported CFR (minimum 100,000 cases threshold for stability)",
+      "status": "PASS",
+      "row_count": 15,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Latest_Cumulative_Cases",
+        "Latest_Cumulative_Deaths",
+        "CFR_Pct"
+      ],
+      "elapsed_ms": 2.68,
+      "sample": [
+        {
+          "Country_code": "PE",
+          "Country": "Peru",
+          "WHO_region_clean": "AMRO",
+          "Latest_Cumulative_Cases": 4534185.0,
+          "Latest_Cumulative_Deaths": 221079.0,
+          "CFR_Pct": 4.8758
+        },
+        {
+          "Country_code": "EG",
+          "Country": "Egypt",
+          "WHO_region_clean": "EMRO",
+          "Latest_Cumulative_Cases": 516023.0,
+          "Latest_Cumulative_Deaths": 24830.0,
+          "CFR_Pct": 4.8118
+        },
+        {
+          "Country_code": "MX",
+          "Country": "Mexico",
+          "WHO_region_clean": "AMRO",
+          "Latest_Cumulative_Cases": 7632978.0,
+          "Latest_Cumulative_Deaths": 335241.0,
+          "CFR_Pct": 4.392
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "file": "03_country_analysis.sql",
+      "description": "Top 15 countries by population-normalized cases per 100k (min pop 1,000,000)",
+      "status": "PASS",
+      "row_count": 15,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Population",
+        "Latest_Cumulative_Cases",
+        "Cases_per_100k",
+        "Deaths_per_100k"
+      ],
+      "elapsed_ms": 2.78,
+      "sample": [
+        {
+          "Country_code": "KR",
+          "Country": "Republic of Korea",
+          "WHO_region_clean": "WPRO",
+          "Population": 51684564.0,
+          "Latest_Cumulative_Cases": 34571873.0,
+          "Cases_per_100k": 66890.13,
+          "Deaths_per_100k": 69.53
+        },
+        {
+          "Country_code": "AT",
+          "Country": "Austria",
+          "WHO_region_clean": "EURO",
+          "Population": 9206585.0,
+          "Latest_Cumulative_Cases": 6083889.0,
+          "Cases_per_100k": 66081.93,
+          "Deaths_per_100k": 244.76
+        },
+        {
+          "Country_code": "SI",
+          "Country": "Slovenia",
+          "WHO_region_clean": "EURO",
+          "Population": 2132979.0,
+          "Latest_Cumulative_Cases": 1367545.0,
+          "Cases_per_100k": 64114.32,
+          "Deaths_per_100k": 464.8
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "file": "03_country_analysis.sql",
+      "description": "Top 15 countries by population-normalized deaths per 100k (min pop 1,000,000)",
+      "status": "PASS",
+      "row_count": 15,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Population",
+        "Latest_Cumulative_Deaths",
+        "Deaths_per_100k",
+        "CFR_Pct"
+      ],
+      "elapsed_ms": 3.57,
+      "sample": [
+        {
+          "Country_code": "PE",
+          "Country": "Peru",
+          "WHO_region_clean": "AMRO",
+          "Population": 34576665.0,
+          "Latest_Cumulative_Deaths": 221079.0,
+          "Deaths_per_100k": 639.39,
+          "CFR_Pct": 4.8758
+        },
+        {
+          "Country_code": "BG",
+          "Country": "Bulgaria",
+          "WHO_region_clean": "EURO",
+          "Population": 6430284.0,
+          "Latest_Cumulative_Deaths": 38778.0,
+          "Deaths_per_100k": 603.05,
+          "CFR_Pct": 2.8915
+        },
+        {
+          "Country_code": "MK",
+          "Country": "North Macedonia",
+          "WHO_region_clean": "EURO",
+          "Population": 1820509.0,
+          "Latest_Cumulative_Deaths": 9991.0,
+          "Deaths_per_100k": 548.8,
+          "CFR_Pct": 2.8376
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "file": "03_country_analysis.sql",
+      "description": "Benchmark peer comparison (IN, US, BR, GB, FR, DE, JP, KR)",
+      "status": "PASS",
+      "row_count": 8,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Latest_Cumulative_Cases",
+        "Latest_Cumulative_Deaths",
+        "CFR_Pct",
+        "Cases_per_100k",
+        "Deaths_per_100k",
+        "Global_Case_Share_Pct",
+        "Global_Death_Share_Pct"
+      ],
+      "elapsed_ms": 2.88,
+      "sample": [
+        {
+          "Country_code": "US",
+          "Country": "United States of America",
+          "WHO_region_clean": "AMRO",
+          "Latest_Cumulative_Cases": 103436829.0,
+          "Latest_Cumulative_Deaths": 1241940.0,
+          "CFR_Pct": 1.2007,
+          "Cases_per_100k": 30263.72,
+          "Deaths_per_100k": 363.37,
+          "Global_Case_Share_Pct": 13.2639,
+          "Global_Death_Share_Pct": 17.4424
+        },
+        {
+          "Country_code": "IN",
+          "Country": "India",
+          "WHO_region_clean": "SEARO",
+          "Latest_Cumulative_Cases": 45056221.0,
+          "Latest_Cumulative_Deaths": 533849.0,
+          "CFR_Pct": 1.1849,
+          "Cases_per_100k": 3077.89,
+          "Deaths_per_100k": 36.47,
+          "Global_Case_Share_Pct": 5.7777,
+          "Global_Death_Share_Pct": 7.4977
+        },
+        {
+          "Country_code": "FR",
+          "Country": "France",
+          "WHO_region_clean": "EURO",
+          "Latest_Cumulative_Cases": 39072568.0,
+          "Latest_Cumulative_Deaths": 168207.0,
+          "CFR_Pct": 0.4305,
+          "Cases_per_100k": 56629.0,
+          "Deaths_per_100k": 243.79,
+          "Global_Case_Share_Pct": 5.0104,
+          "Global_Death_Share_Pct": 2.3624
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "file": "03_country_analysis.sql",
+      "description": "Countries with largest decline from 4-week rolling peak",
+      "status": "PASS",
+      "row_count": 15,
+      "cols": [
+        "Country",
+        "WHO_region_clean",
+        "Peak_4w_Avg_Cases",
+        "Recent_4w_Avg_Cases",
+        "Decline_From_Peak_Pct"
+      ],
+      "elapsed_ms": 2.62,
+      "sample": [
+        {
+          "Country": "Albania",
+          "WHO_region_clean": "EURO",
+          "Peak_4w_Avg_Cases": 11621.5,
+          "Recent_4w_Avg_Cases": 0.5,
+          "Decline_From_Peak_Pct": -100.0
+        },
+        {
+          "Country": "China",
+          "WHO_region_clean": "WPRO",
+          "Peak_4w_Avg_Cases": 21070166.25,
+          "Recent_4w_Avg_Cases": 0.0,
+          "Decline_From_Peak_Pct": -100.0
+        },
+        {
+          "Country": "Costa Rica",
+          "WHO_region_clean": "AMRO",
+          "Peak_4w_Avg_Cases": 36802.75,
+          "Recent_4w_Avg_Cases": 0.0,
+          "Decline_From_Peak_Pct": -100.0
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "file": "04_india_analysis.sql",
+      "description": "India lifetime snapshot vs SEARO and Global shares",
+      "status": "PASS",
+      "row_count": 1,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Latest_Date",
+        "Latest_Cumulative_Cases",
+        "Latest_Cumulative_Deaths",
+        "CFR_Pct",
+        "Population",
+        "Cases_per_100k",
+        "Deaths_per_100k",
+        "Global_Case_Share_Pct",
+        "Global_Death_Share_Pct",
+        "Regional_Case_Share_Pct",
+        "Regional_Death_Share_Pct",
+        "Peak_Cases_Date",
+        "Peak_Weekly_Cases",
+        "Peak_Deaths_Date",
+        "Peak_Weekly_Deaths"
+      ],
+      "elapsed_ms": 2.49,
+      "sample": [
+        {
+          "Country_code": "IN",
+          "Country": "India",
+          "WHO_region_clean": "SEARO",
+          "Latest_Date": "2026-12-06T00:00:00.000",
+          "Latest_Cumulative_Cases": 45056221.0,
+          "Latest_Cumulative_Deaths": 533849.0,
+          "CFR_Pct": 1.1849,
+          "Population": 1463865525.0,
+          "Cases_per_100k": 3077.89,
+          "Deaths_per_100k": 36.47,
+          "Global_Case_Share_Pct": 5.7777,
+          "Global_Death_Share_Pct": 7.4977,
+          "Regional_Case_Share_Pct": 72.4617,
+          "Regional_Death_Share_Pct": 65.9572,
+          "Peak_Cases_Date": "2021-05-09T00:00:00.000",
+          "Peak_Weekly_Cases": 2738957.0,
+          "Peak_Deaths_Date": "2021-05-23T00:00:00.000",
+          "Peak_Weekly_Deaths": 28982.0
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "file": "04_india_analysis.sql",
+      "description": "India annual reported cases, deaths, CFR, and YoY change",
+      "status": "PASS",
+      "row_count": 7,
+      "cols": [
+        "Year",
+        "cases",
+        "deaths",
+        "cfr_pct",
+        "yoy_case_change_pct"
+      ],
+      "elapsed_ms": 5.18,
+      "sample": [
+        {
+          "Year": 2020,
+          "cases": 10187850.0,
+          "deaths": 147622.0,
+          "cfr_pct": 1.449,
+          "yoy_case_change_pct": null
+        },
+        {
+          "Year": 2021,
+          "cases": 24598952.0,
+          "deaths": 332060.0,
+          "cfr_pct": 1.35,
+          "yoy_case_change_pct": 141.45
+        },
+        {
+          "Year": 2022,
+          "cases": 9890304.0,
+          "deaths": 51011.0,
+          "cfr_pct": 0.516,
+          "yoy_case_change_pct": -59.79
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "file": "04_india_analysis.sql",
+      "description": "India monthly reporting profile",
+      "status": "PASS",
+      "row_count": 84,
+      "cols": [
+        "Year",
+        "Month",
+        "monthly_cases",
+        "monthly_deaths",
+        "monthly_cfr_pct"
+      ],
+      "elapsed_ms": 6.02,
+      "sample": [
+        {
+          "Year": 2020,
+          "Month": 1,
+          "monthly_cases": 0.0,
+          "monthly_deaths": 0.0,
+          "monthly_cfr_pct": null
+        },
+        {
+          "Year": 2020,
+          "Month": 2,
+          "monthly_cases": 3.0,
+          "monthly_deaths": 0.0,
+          "monthly_cfr_pct": 0.0
+        },
+        {
+          "Year": 2020,
+          "Month": 3,
+          "monthly_cases": 976.0,
+          "monthly_deaths": 25.0,
+          "monthly_cfr_pct": 2.561
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "file": "04_india_analysis.sql",
+      "description": "India peak 10 reporting weeks",
+      "status": "PASS",
+      "row_count": 10,
+      "cols": [
+        "Date_reported",
+        "New_cases",
+        "New_deaths",
+        "Rolling_4w_cases",
+        "wk_cfr_pct"
+      ],
+      "elapsed_ms": 6.23,
+      "sample": [
+        {
+          "Date_reported": "2021-05-09T00:00:00.000",
+          "New_cases": 2738957.0,
+          "New_deaths": 26820.0,
+          "Rolling_4w_cases": 2234402.25,
+          "wk_cfr_pct": 0.979
+        },
+        {
+          "Date_reported": "2021-05-02T00:00:00.000",
+          "New_cases": 2597285.0,
+          "New_deaths": 23231.0,
+          "Rolling_4w_cases": 1767987.0,
+          "wk_cfr_pct": 0.894
+        },
+        {
+          "Date_reported": "2021-05-16T00:00:00.000",
+          "New_cases": 2387663.0,
+          "New_deaths": 27922.0,
+          "Rolling_4w_cases": 2473992.0,
+          "wk_cfr_pct": 1.169
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "file": "04_india_analysis.sql",
+      "description": "India vs SEARO rest-of-region share by year",
+      "status": "PASS",
+      "row_count": 7,
+      "cols": [
+        "Year",
+        "india_cases",
+        "searo_cases",
+        "india_share_of_searo_cases_pct",
+        "india_deaths",
+        "searo_deaths",
+        "india_share_of_searo_deaths_pct"
+      ],
+      "elapsed_ms": 5.33,
+      "sample": [
+        {
+          "Year": 2020,
+          "india_cases": 10187850.0,
+          "searo_cases": 11851907.0,
+          "india_share_of_searo_cases_pct": 85.96,
+          "india_deaths": 147622.0,
+          "searo_deaths": 181931.0,
+          "india_share_of_searo_deaths_pct": 81.14
+        },
+        {
+          "Year": 2021,
+          "india_cases": 24598952.0,
+          "searo_cases": 33047767.0,
+          "india_share_of_searo_cases_pct": 74.43,
+          "india_deaths": 332060.0,
+          "searo_deaths": 537555.0,
+          "india_share_of_searo_deaths_pct": 61.77
+        },
+        {
+          "Year": 2022,
+          "india_cases": 9890304.0,
+          "searo_cases": 15830414.0,
+          "india_share_of_searo_cases_pct": 62.48,
+          "india_deaths": 51011.0,
+          "searo_deaths": 83571.0,
+          "india_share_of_searo_deaths_pct": 61.04
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "file": "05_temporal_analysis.sql",
+      "description": "Global monthly cases, deaths, CFR, and MoM growth",
+      "status": "PASS",
+      "row_count": 84,
+      "cols": [
+        "Year",
+        "Month",
+        "cases",
+        "deaths",
+        "cfr_pct",
+        "mom_case_change_pct",
+        "mom_death_change_pct"
+      ],
+      "elapsed_ms": 7.73,
+      "sample": [
+        {
+          "Year": 2020,
+          "Month": 1,
+          "cases": 2028.0,
+          "deaths": 62.0,
+          "cfr_pct": 3.057,
+          "mom_case_change_pct": null,
+          "mom_death_change_pct": null
+        },
+        {
+          "Year": 2020,
+          "Month": 2,
+          "cases": 76897.0,
+          "deaths": 2411.0,
+          "cfr_pct": 3.135,
+          "mom_case_change_pct": 3691.77,
+          "mom_death_change_pct": 3788.71
+        },
+        {
+          "Year": 2020,
+          "Month": 3,
+          "cases": 611739.0,
+          "deaths": 35807.0,
+          "cfr_pct": 5.853,
+          "mom_case_change_pct": 695.53,
+          "mom_death_change_pct": 1385.15
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "file": "05_temporal_analysis.sql",
+      "description": "Global weekly rolling 4-week average and WoW delta",
+      "status": "PASS",
+      "row_count": 26,
+      "cols": [
+        "Date_reported",
+        "cases",
+        "deaths",
+        "roll_4w_cases",
+        "roll_4w_deaths",
+        "wow_case_delta"
+      ],
+      "elapsed_ms": 7.52,
+      "sample": [
+        {
+          "Date_reported": "2026-12-06T00:00:00.000",
+          "cases": 76983.0,
+          "deaths": 380.0,
+          "roll_4w_cases": 59113.3,
+          "roll_4w_deaths": 329.5,
+          "wow_case_delta": 9564.0
+        },
+        {
+          "Date_reported": "2026-11-29T00:00:00.000",
+          "cases": 67419.0,
+          "deaths": 325.0,
+          "roll_4w_cases": 44988.8,
+          "roll_4w_deaths": 300.0,
+          "wow_case_delta": 13255.0
+        },
+        {
+          "Date_reported": "2026-11-22T00:00:00.000",
+          "cases": 54164.0,
+          "deaths": 322.0,
+          "roll_4w_cases": 32001.0,
+          "roll_4w_deaths": 279.3,
+          "wow_case_delta": 16277.0
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "file": "05_temporal_analysis.sql",
+      "description": "Year-over-year global comparison by calendar month (2020-2026)",
+      "status": "PASS",
+      "row_count": 12,
+      "cols": [
+        "Month",
+        "y2020",
+        "y2021",
+        "y2022",
+        "y2023",
+        "y2024",
+        "y2025",
+        "y2026"
+      ],
+      "elapsed_ms": 8.94,
+      "sample": [
+        {
+          "Month": 1,
+          "y2020": 2028.0,
+          "y2021": 22070633.0,
+          "y2022": 94694159.0,
+          "y2023": 47674052.0,
+          "y2024": 647872.0,
+          "y2025": 173471.0,
+          "y2026": 48431.0
+        },
+        {
+          "Month": 2,
+          "y2020": 76897.0,
+          "y2021": 11022033.0,
+          "y2022": 59761654.0,
+          "y2023": 4851694.0,
+          "y2024": 346411.0,
+          "y2025": 150643.0,
+          "y2026": 54000.0
+        },
+        {
+          "Month": 3,
+          "y2020": 611739.0,
+          "y2021": 12861645.0,
+          "y2022": 46082387.0,
+          "y2023": 3635718.0,
+          "y2024": 356741.0,
+          "y2025": 94149.0,
+          "y2026": 49144.0
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "file": "05_temporal_analysis.sql",
+      "description": "Quarterly global aggregation with cumulative share",
+      "status": "PASS",
+      "row_count": 35,
+      "cols": [
+        "Year",
+        "Quarter",
+        "cases",
+        "deaths",
+        "running_cases",
+        "share_of_total_cases_pct"
+      ],
+      "elapsed_ms": 8.21,
+      "sample": [
+        {
+          "Year": 2020,
+          "Quarter": 1,
+          "cases": 78925.0,
+          "deaths": 2473.0,
+          "running_cases": 78925.0,
+          "share_of_total_cases_pct": 0.01
+        },
+        {
+          "Year": 2020,
+          "Quarter": 2,
+          "cases": 5813114.0,
+          "deaths": 399030.0,
+          "running_cases": 5892039.0,
+          "share_of_total_cases_pct": 0.75
+        },
+        {
+          "Year": 2020,
+          "Quarter": 3,
+          "cases": 19273490.0,
+          "deaths": 526218.0,
+          "running_cases": 25165529.0,
+          "share_of_total_cases_pct": 2.47
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "file": "06_wave_analysis.sql",
+      "description": "All detected global pandemic waves",
+      "status": "PASS",
+      "row_count": 6,
+      "cols": [
+        "Wave_Number",
+        "Wave_Label",
+        "Start_Date",
+        "Peak_Date",
+        "End_Date",
+        "Duration_Weeks",
+        "Peak_Weekly_Cases_Raw",
+        "Peak_Weekly_Cases_Smoothed",
+        "Peak_Weekly_Deaths",
+        "Wave_Total_Cases",
+        "Wave_Total_Deaths",
+        "Wave_CFR_Pct",
+        "Peak_To_Death_Lag_Weeks"
+      ],
+      "elapsed_ms": 5.04,
+      "sample": [
+        {
+          "Wave_Number": 1,
+          "Wave_Label": "Wave 1",
+          "Start_Date": "2020-04-12T00:00:00.000",
+          "Peak_Date": "2021-01-17T00:00:00.000",
+          "End_Date": "2021-02-28T00:00:00.000",
+          "Duration_Weeks": 47,
+          "Peak_Weekly_Cases_Raw": 4853319.0,
+          "Peak_Weekly_Cases_Smoothed": 4583675.5,
+          "Peak_Weekly_Deaths": 103719.0,
+          "Wave_Total_Cases": 112252530.0,
+          "Wave_Total_Deaths": 2609636.0,
+          "Wave_CFR_Pct": 2.325,
+          "Peak_To_Death_Lag_Weeks": 1
+        },
+        {
+          "Wave_Number": 2,
+          "Wave_Label": "Wave 2",
+          "Start_Date": "2021-02-28T00:00:00.000",
+          "Peak_Date": "2021-05-02T00:00:00.000",
+          "End_Date": "2021-06-27T00:00:00.000",
+          "Duration_Weeks": 18,
+          "Peak_Weekly_Cases_Raw": 5694053.0,
+          "Peak_Weekly_Cases_Smoothed": 5521863.2,
+          "Peak_Weekly_Deaths": 96003.0,
+          "Wave_Total_Cases": 69681813.0,
+          "Wave_Total_Deaths": 1349848.0,
+          "Wave_CFR_Pct": 1.937,
+          "Peak_To_Death_Lag_Weeks": 0
+        },
+        {
+          "Wave_Number": 3,
+          "Wave_Label": "Wave 3",
+          "Start_Date": "2021-06-27T00:00:00.000",
+          "Peak_Date": "2021-08-22T00:00:00.000",
+          "End_Date": "2021-10-17T00:00:00.000",
+          "Duration_Weeks": 17,
+          "Peak_Weekly_Cases_Raw": 4599083.0,
+          "Peak_Weekly_Cases_Smoothed": 4527447.0,
+          "Peak_Weekly_Deaths": 71430.0,
+          "Wave_Total_Cases": 62732524.0,
+          "Wave_Total_Deaths": 1029883.0,
+          "Wave_CFR_Pct": 1.642,
+          "Peak_To_Death_Lag_Weeks": 0
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "file": "06_wave_analysis.sql",
+      "description": "Wave counts and peak intensity by WHO region",
+      "status": "PASS",
+      "row_count": 6,
+      "cols": [
+        "WHO_region",
+        "wave_count",
+        "first_wave_start",
+        "last_wave_end",
+        "highest_peak_cases",
+        "sum_wave_cases"
+      ],
+      "elapsed_ms": 4.03,
+      "sample": [
+        {
+          "WHO_region": "WPRO",
+          "wave_count": 3,
+          "first_wave_start": "2021-08-29T00:00:00.000",
+          "last_wave_end": "2023-01-22T00:00:00.000",
+          "highest_peak_cases": 22713452.8,
+          "sum_wave_cases": 185958996.0
+        },
+        {
+          "WHO_region": "EURO",
+          "wave_count": 5,
+          "first_wave_start": "2020-04-05T00:00:00.000",
+          "last_wave_end": "2023-12-31T00:00:00.000",
+          "highest_peak_cases": 11059349.2,
+          "sum_wave_cases": 275167097.0
+        },
+        {
+          "WHO_region": "AMRO",
+          "wave_count": 5,
+          "first_wave_start": "2020-04-19T00:00:00.000",
+          "last_wave_end": "2023-05-14T00:00:00.000",
+          "highest_peak_cases": 7543729.0,
+          "sum_wave_cases": 191416207.0
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "file": "06_wave_analysis.sql",
+      "description": "India detected wave timeline",
+      "status": "PASS",
+      "row_count": 3,
+      "cols": [
+        "Wave_Number",
+        "Start_Date",
+        "Peak_Date",
+        "End_Date",
+        "Duration_Weeks",
+        "Peak_Weekly_Cases_Raw",
+        "Peak_Weekly_Deaths",
+        "Wave_Total_Cases",
+        "Wave_Total_Deaths",
+        "Wave_CFR_Pct"
+      ],
+      "elapsed_ms": 3.96,
+      "sample": [
+        {
+          "Wave_Number": 1,
+          "Start_Date": "2020-06-14T00:00:00.000",
+          "Peak_Date": "2020-09-20T00:00:00.000",
+          "End_Date": "2021-02-14T00:00:00.000",
+          "Duration_Weeks": 36,
+          "Peak_Weekly_Cases_Raw": 646263.0,
+          "Peak_Weekly_Deaths": 8166.0,
+          "Wave_Total_Cases": 10658312.0,
+          "Wave_Total_Deaths": 148713.0,
+          "Wave_CFR_Pct": 1.395
+        },
+        {
+          "Wave_Number": 2,
+          "Start_Date": "2021-03-28T00:00:00.000",
+          "Peak_Date": "2021-05-09T00:00:00.000",
+          "End_Date": "2021-09-12T00:00:00.000",
+          "Duration_Weeks": 25,
+          "Peak_Weekly_Cases_Raw": 2738957.0,
+          "Peak_Weekly_Deaths": 28982.0,
+          "Wave_Total_Cases": 21637791.0,
+          "Wave_Total_Deaths": 282900.0,
+          "Wave_CFR_Pct": 1.307
+        },
+        {
+          "Wave_Number": 3,
+          "Start_Date": "2022-01-02T00:00:00.000",
+          "Peak_Date": "2022-01-30T00:00:00.000",
+          "End_Date": "2022-02-27T00:00:00.000",
+          "Duration_Weeks": 9,
+          "Peak_Weekly_Cases_Raw": 1855258.0,
+          "Peak_Weekly_Deaths": 7888.0,
+          "Wave_Total_Cases": 8129315.0,
+          "Wave_Total_Deaths": 34042.0,
+          "Wave_CFR_Pct": 0.419
+        }
+      ]
+    },
+    {
+      "id": "Q31",
+      "file": "06_wave_analysis.sql",
+      "description": "Wave detection sensitivity table across prominence thresholds",
+      "status": "PASS",
+      "row_count": 5,
+      "cols": [
+        "Prominence_Threshold_Pct",
+        "Smooth_Window_Weeks",
+        "Min_Distance_Weeks",
+        "Detected_Wave_Count",
+        "Max_Wave_Cases"
+      ],
+      "elapsed_ms": 1.89,
+      "sample": [
+        {
+          "Prominence_Threshold_Pct": 2.0,
+          "Smooth_Window_Weeks": 4,
+          "Min_Distance_Weeks": 10,
+          "Detected_Wave_Count": 6,
+          "Max_Wave_Cases": 296010013.0
+        },
+        {
+          "Prominence_Threshold_Pct": 4.0,
+          "Smooth_Window_Weeks": 4,
+          "Min_Distance_Weeks": 10,
+          "Detected_Wave_Count": 6,
+          "Max_Wave_Cases": 296010013.0
+        },
+        {
+          "Prominence_Threshold_Pct": 6.0,
+          "Smooth_Window_Weeks": 4,
+          "Min_Distance_Weeks": 10,
+          "Detected_Wave_Count": 6,
+          "Max_Wave_Cases": 296010013.0
+        }
+      ]
+    },
+    {
+      "id": "Q32",
+      "file": "06_wave_analysis.sql",
+      "description": "Countries with the highest number of detected waves",
+      "status": "PASS",
+      "row_count": 15,
+      "cols": [
+        "Country",
+        "wave_count",
+        "longest_wave_weeks",
+        "peak_weekly_cases"
+      ],
+      "elapsed_ms": 3.28,
+      "sample": [
+        {
+          "Country": "France",
+          "wave_count": 6,
+          "longest_wave_weeks": 35,
+          "peak_weekly_cases": 2417043.0
+        },
+        {
+          "Country": "Germany",
+          "wave_count": 5,
+          "longest_wave_weeks": 65,
+          "peak_weekly_cases": 1588891.0
+        },
+        {
+          "Country": "Brazil",
+          "wave_count": 5,
+          "longest_wave_weeks": 215,
+          "peak_weekly_cases": 1241025.0
+        }
+      ]
+    },
+    {
+      "id": "Q33",
+      "file": "07_statistical_analysis.sql",
+      "description": "Cross-country descriptive quartiles for cases, deaths, and CFR (>=10k cases)",
+      "status": "PASS",
+      "row_count": 1,
+      "cols": [
+        "n_countries",
+        "cases_p25",
+        "cases_median",
+        "cases_p75",
+        "deaths_median",
+        "cfr_median_pct_10k"
+      ],
+      "elapsed_ms": 7.51,
+      "sample": [
+        {
+          "n_countries": 234,
+          "cases_p25": 25316.25,
+          "cases_median": 189095.0,
+          "cases_p75": 1273446.25,
+          "deaths_median": 1736.5,
+          "cfr_median_pct_10k": 0.9
+        }
+      ]
+    },
+    {
+      "id": "Q34",
+      "file": "07_statistical_analysis.sql",
+      "description": "IQR outliers on Reported Case-Fatality Ratio (>= 10,000 cases)",
+      "status": "PASS",
+      "row_count": 8,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Latest_Cumulative_Cases",
+        "Latest_Cumulative_Deaths",
+        "CFR_Pct",
+        "CFR_Robust_Z",
+        "CFR_Outlier_Flag"
+      ],
+      "elapsed_ms": 3.06,
+      "sample": [
+        {
+          "Country_code": "YE",
+          "Country": "Yemen",
+          "WHO_region_clean": "EMRO",
+          "Latest_Cumulative_Cases": 11945.0,
+          "Latest_Cumulative_Deaths": 2159.0,
+          "CFR_Pct": 18.0745,
+          "CFR_Robust_Z": 21.771,
+          "CFR_Outlier_Flag": "IQR Outlier"
+        },
+        {
+          "Country_code": "SD",
+          "Country": "Sudan",
+          "WHO_region_clean": "EMRO",
+          "Latest_Cumulative_Cases": 63993.0,
+          "Latest_Cumulative_Deaths": 5046.0,
+          "CFR_Pct": 7.8852,
+          "CFR_Robust_Z": 8.854,
+          "CFR_Outlier_Flag": "IQR Outlier"
+        },
+        {
+          "Country_code": "SY",
+          "Country": "Syrian Arab Republic",
+          "WHO_region_clean": "EMRO",
+          "Latest_Cumulative_Cases": 57423.0,
+          "Latest_Cumulative_Deaths": 3163.0,
+          "CFR_Pct": 5.5082,
+          "CFR_Robust_Z": 5.841,
+          "CFR_Outlier_Flag": "IQR Outlier"
+        }
+      ]
+    },
+    {
+      "id": "Q35",
+      "file": "07_statistical_analysis.sql",
+      "description": "Largest negative weekly case adjustments (preserved official WHO corrections)",
+      "status": "PASS",
+      "row_count": 15,
+      "cols": [
+        "Date_reported",
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "New_cases",
+        "Cumulative_cases"
+      ],
+      "elapsed_ms": 6.09,
+      "sample": [
+        {
+          "Date_reported": "2023-08-20T00:00:00.000",
+          "Country_code": "PH",
+          "Country": "Philippines",
+          "WHO_region_clean": "WPRO",
+          "New_cases": -65079.0,
+          "Cumulative_cases": 4108552
+        },
+        {
+          "Date_reported": "2020-09-13T00:00:00.000",
+          "Country_code": "EC",
+          "Country": "Ecuador",
+          "WHO_region_clean": "AMRO",
+          "New_cases": -1594.0,
+          "Cumulative_cases": 116451
+        },
+        {
+          "Date_reported": "2021-05-23T00:00:00.000",
+          "Country_code": "YT",
+          "Country": "Mayotte",
+          "WHO_region_clean": "Unassigned / Territory",
+          "New_cases": -875.0,
+          "Cumulative_cases": 19301
+        }
+      ]
+    },
+    {
+      "id": "Q36",
+      "file": "07_statistical_analysis.sql",
+      "description": "Largest negative weekly death adjustments (preserved official WHO corrections)",
+      "status": "PASS",
+      "row_count": 13,
+      "cols": [
+        "Date_reported",
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "New_deaths",
+        "Cumulative_deaths"
+      ],
+      "elapsed_ms": 4.48,
+      "sample": [
+        {
+          "Date_reported": "2023-04-02T00:00:00.000",
+          "Country_code": "CL",
+          "Country": "Chile",
+          "WHO_region_clean": "AMRO",
+          "New_deaths": -3432.0,
+          "Cumulative_deaths": 61050
+        },
+        {
+          "Date_reported": "2022-06-19T00:00:00.000",
+          "Country_code": "CA",
+          "Country": "Canada",
+          "WHO_region_clean": "AMRO",
+          "New_deaths": -331.0,
+          "Cumulative_deaths": 41017
+        },
+        {
+          "Date_reported": "2023-07-23T00:00:00.000",
+          "Country_code": "AU",
+          "Country": "Australia",
+          "WHO_region_clean": "WPRO",
+          "New_deaths": -76.0,
+          "Cumulative_deaths": 22694
+        }
+      ]
+    },
+    {
+      "id": "Q37",
+      "file": "07_statistical_analysis.sql",
+      "description": "Regional CFR distribution summary (>= 10k cases)",
+      "status": "PASS",
+      "row_count": 7,
+      "cols": [
+        "WHO_region_clean",
+        "n_countries",
+        "min_cfr",
+        "median_cfr",
+        "max_cfr"
+      ],
+      "elapsed_ms": 4.88,
+      "sample": [
+        {
+          "WHO_region_clean": "AFRO",
+          "n_countries": 40,
+          "min_cfr": 0.028,
+          "median_cfr": 1.485,
+          "max_cfr": 3.012
+        },
+        {
+          "WHO_region_clean": "EMRO",
+          "n_countries": 22,
+          "min_cfr": 0.134,
+          "median_cfr": 1.237,
+          "max_cfr": 18.075
+        },
+        {
+          "WHO_region_clean": "AMRO",
+          "n_countries": 40,
+          "min_cfr": 0.118,
+          "median_cfr": 1.205,
+          "max_cfr": 4.876
+        }
+      ]
+    },
+    {
+      "id": "Q38",
+      "file": "08_data_quality.sql",
+      "description": "Full programmatic data quality check matrix",
+      "status": "PASS",
+      "row_count": 17,
+      "cols": [
+        "Check_ID",
+        "Category",
+        "Check_Name",
+        "Dataset",
+        "Metric_Value",
+        "Threshold",
+        "Status"
+      ],
+      "elapsed_ms": 2.63,
+      "sample": [
+        {
+          "Check_ID": "DQ-01",
+          "Category": "Schema",
+          "Check_Name": "Required WHO Columns Present",
+          "Dataset": "WHO Weekly (Refreshed)",
+          "Metric_Value": "8/8",
+          "Threshold": "8/8 present",
+          "Status": "PASS"
+        },
+        {
+          "Check_ID": "DQ-02",
+          "Category": "Uniqueness",
+          "Check_Name": "Duplicate (Date, Country) Keys",
+          "Dataset": "WHO Weekly (Refreshed)",
+          "Metric_Value": "0",
+          "Threshold": "0 duplicates",
+          "Status": "PASS"
+        },
+        {
+          "Check_ID": "DQ-03",
+          "Category": "Timeliness & Cadence",
+          "Check_Name": "Consistent Weekly Reporting Intervals",
+          "Dataset": "WHO Weekly (Refreshed)",
+          "Metric_Value": "[7] days",
+          "Threshold": "Exact 7-day cadence",
+          "Status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "Q39",
+      "file": "08_data_quality.sql",
+      "description": "DQ status counts summary",
+      "status": "PASS",
+      "row_count": 2,
+      "cols": [
+        "Status",
+        "check_count"
+      ],
+      "elapsed_ms": 2.03,
+      "sample": [
+        {
+          "Status": "PASS",
+          "check_count": 12
+        },
+        {
+          "Status": "WARN",
+          "check_count": 5
+        }
+      ]
+    },
+    {
+      "id": "Q40",
+      "file": "08_data_quality.sql",
+      "description": "Annual reporting completeness matrix",
+      "status": "PASS",
+      "row_count": 7,
+      "cols": [
+        "Year",
+        "total_rows",
+        "reported_case_rows",
+        "case_completeness_pct",
+        "reported_death_rows",
+        "death_completeness_pct",
+        "neg_case_adj",
+        "neg_death_adj"
+      ],
+      "elapsed_ms": 5.07,
+      "sample": [
+        {
+          "Year": 2020,
+          "total_rows": 12480.0,
+          "reported_case_rows": 9530.0,
+          "case_completeness_pct": 76.36,
+          "reported_death_rows": 7354.0,
+          "death_completeness_pct": 58.93,
+          "neg_case_adj": 4.0,
+          "neg_death_adj": 3.0
+        },
+        {
+          "Year": 2021,
+          "total_rows": 12480.0,
+          "reported_case_rows": 11630.0,
+          "case_completeness_pct": 93.19,
+          "reported_death_rows": 9902.0,
+          "death_completeness_pct": 79.34,
+          "neg_case_adj": 1.0,
+          "neg_death_adj": 1.0
+        },
+        {
+          "Year": 2022,
+          "total_rows": 12480.0,
+          "reported_case_rows": 11230.0,
+          "case_completeness_pct": 89.98,
+          "reported_death_rows": 8185.0,
+          "death_completeness_pct": 65.58,
+          "neg_case_adj": 3.0,
+          "neg_death_adj": 2.0
+        }
+      ]
+    },
+    {
+      "id": "Q41",
+      "file": "08_data_quality.sql",
+      "description": "Countries with lowest weekly reporting completeness",
+      "status": "PASS",
+      "row_count": 15,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Reported_Case_Weeks",
+        "Missing_Case_Weeks",
+        "Case_Completeness_Pct",
+        "Death_Completeness_Pct"
+      ],
+      "elapsed_ms": 3.93,
+      "sample": [
+        {
+          "Country_code": "XXL",
+          "Country": "International commercial vessel",
+          "WHO_region_clean": "OTHER",
+          "Reported_Case_Weeks": 1,
+          "Missing_Case_Weeks": 361,
+          "Case_Completeness_Pct": 0.28,
+          "Death_Completeness_Pct": 0.0
+        },
+        {
+          "Country_code": "XXI",
+          "Country": "International conveyance (Kiribati)",
+          "WHO_region_clean": "OTHER",
+          "Reported_Case_Weeks": 1,
+          "Missing_Case_Weeks": 361,
+          "Case_Completeness_Pct": 0.28,
+          "Death_Completeness_Pct": 0.0
+        },
+        {
+          "Country_code": "XXH",
+          "Country": "International conveyance (Vanuatu)",
+          "WHO_region_clean": "OTHER",
+          "Reported_Case_Weeks": 1,
+          "Missing_Case_Weeks": 361,
+          "Case_Completeness_Pct": 0.28,
+          "Death_Completeness_Pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Q42",
+      "file": "08_data_quality.sql",
+      "description": "Unmatched World Bank population entities audit",
+      "status": "PASS",
+      "row_count": 26,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "is_conveyance",
+        "Latest_Cumulative_Cases"
+      ],
+      "elapsed_ms": 2.18,
+      "sample": [
+        {
+          "Country_code": "RE",
+          "Country": "R\u00e9union",
+          "WHO_region_clean": "Unassigned / Territory",
+          "is_conveyance": false,
+          "Latest_Cumulative_Cases": 494595.0
+        },
+        {
+          "Country_code": "MQ",
+          "Country": "Martinique",
+          "WHO_region_clean": "Unassigned / Territory",
+          "is_conveyance": false,
+          "Latest_Cumulative_Cases": 230354.0
+        },
+        {
+          "Country_code": "GP",
+          "Country": "Guadeloupe",
+          "WHO_region_clean": "Unassigned / Territory",
+          "is_conveyance": false,
+          "Latest_Cumulative_Cases": 203235.0
+        }
+      ]
+    },
+    {
+      "id": "Q43",
+      "file": "08_data_quality.sql",
+      "description": "Blank WHO_region source entities audit",
+      "status": "PASS",
+      "row_count": 18,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Latest_Cumulative_Cases",
+        "Latest_Cumulative_Deaths"
+      ],
+      "elapsed_ms": 1.75,
+      "sample": [
+        {
+          "Country_code": "RE",
+          "Country": "R\u00e9union",
+          "WHO_region_clean": "Unassigned / Territory",
+          "Latest_Cumulative_Cases": 494595.0,
+          "Latest_Cumulative_Deaths": 921.0
+        },
+        {
+          "Country_code": "MQ",
+          "Country": "Martinique",
+          "WHO_region_clean": "Unassigned / Territory",
+          "Latest_Cumulative_Cases": 230354.0,
+          "Latest_Cumulative_Deaths": 1104.0
+        },
+        {
+          "Country_code": "GP",
+          "Country": "Guadeloupe",
+          "WHO_region_clean": "Unassigned / Territory",
+          "Latest_Cumulative_Cases": 203235.0,
+          "Latest_Cumulative_Deaths": 1021.0
+        }
+      ]
+    },
+    {
+      "id": "Q44",
+      "file": "08_data_quality.sql",
+      "description": "International conveyances excluded from country rankings",
+      "status": "PASS",
+      "row_count": 6,
+      "cols": [
+        "Country_code",
+        "Country",
+        "WHO_region_clean",
+        "Latest_Cumulative_Cases",
+        "Latest_Cumulative_Deaths"
+      ],
+      "elapsed_ms": 1.64,
+      "sample": [
+        {
+          "Country_code": "XXJ",
+          "Country": "International conveyance (Diamond Princess)",
+          "WHO_region_clean": "OTHER",
+          "Latest_Cumulative_Cases": 712.0,
+          "Latest_Cumulative_Deaths": 13.0
+        },
+        {
+          "Country_code": "XXL",
+          "Country": "International commercial vessel",
+          "WHO_region_clean": "OTHER",
+          "Latest_Cumulative_Cases": 29.0,
+          "Latest_Cumulative_Deaths": 0.0
+        },
+        {
+          "Country_code": "XXH",
+          "Country": "International conveyance (Vanuatu)",
+          "WHO_region_clean": "OTHER",
+          "Latest_Cumulative_Cases": 12.0,
+          "Latest_Cumulative_Deaths": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Q45",
+      "file": "09_forecast_validation.sql",
+      "description": "Full model benchmark leaderboard across all targets",
+      "status": "PASS",
+      "row_count": 15,
+      "cols": [
+        "Target",
+        "Model",
+        "Train_Weeks",
+        "Test_Weeks",
+        "MAE",
+        "RMSE",
+        "WAPE_Pct",
+        "MASE",
+        "PI_95_Coverage_Pct",
+        "RollingCV_MAE_8w",
+        "Is_Best_Model"
+      ],
+      "elapsed_ms": 3.69,
+      "sample": [
+        {
+          "Target": "Global Weekly Cases",
+          "Model": "ARIMA(2,1,2)",
+          "Train_Weeks": 336,
+          "Test_Weeks": 26,
+          "MAE": 9986.0,
+          "RMSE": 18766.73,
+          "WAPE_Pct": 46.42,
+          "MASE": 0.021,
+          "PI_95_Coverage_Pct": 100.0,
+          "RollingCV_MAE_8w": 9892.2,
+          "Is_Best_Model": true
+        },
+        {
+          "Target": "Global Weekly Cases",
+          "Model": "Naive",
+          "Train_Weeks": 336,
+          "Test_Weeks": 26,
+          "MAE": 17328.96,
+          "RMSE": 24953.79,
+          "WAPE_Pct": 80.56,
+          "MASE": 0.036,
+          "PI_95_Coverage_Pct": 88.5,
+          "RollingCV_MAE_8w": 10836.29,
+          "Is_Best_Model": false
+        },
+        {
+          "Target": "Global Weekly Cases",
+          "Model": "Holt Exponential Smoothing",
+          "Train_Weeks": 336,
+          "Test_Weeks": 26,
+          "MAE": 17433.41,
+          "RMSE": 25054.94,
+          "WAPE_Pct": 81.04,
+          "MASE": 0.036,
+          "PI_95_Coverage_Pct": 100.0,
+          "RollingCV_MAE_8w": 10803.08,
+          "Is_Best_Model": false
+        }
+      ]
+    },
+    {
+      "id": "Q46",
+      "file": "09_forecast_validation.sql",
+      "description": "Winning model per target (chronological holdout MAE)",
+      "status": "PASS",
+      "row_count": 3,
+      "cols": [
+        "Target",
+        "Model",
+        "Training_Cutoff",
+        "Latest_Observation",
+        "MAE",
+        "RMSE",
+        "WAPE_Pct",
+        "MASE",
+        "PI_95_Coverage_Pct"
+      ],
+      "elapsed_ms": 2.76,
+      "sample": [
+        {
+          "Target": "Global Weekly Cases",
+          "Model": "ARIMA(2,1,2)",
+          "Training_Cutoff": "2026-06-07T00:00:00.000",
+          "Latest_Observation": "2026-12-06T00:00:00.000",
+          "MAE": 9986.0,
+          "RMSE": 18766.73,
+          "WAPE_Pct": 46.42,
+          "MASE": 0.021,
+          "PI_95_Coverage_Pct": 100.0
+        },
+        {
+          "Target": "Global Weekly Deaths",
+          "Model": "Moving Average (4w)",
+          "Training_Cutoff": "2026-06-07T00:00:00.000",
+          "Latest_Observation": "2026-12-06T00:00:00.000",
+          "MAE": 95.08,
+          "RMSE": 126.6,
+          "WAPE_Pct": 58.37,
+          "MASE": 0.044,
+          "PI_95_Coverage_Pct": 100.0
+        },
+        {
+          "Target": "India Weekly Cases",
+          "Model": "Naive",
+          "Training_Cutoff": "2026-06-07T00:00:00.000",
+          "Latest_Observation": "2026-12-06T00:00:00.000",
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "WAPE_Pct": null,
+          "MASE": 0.0,
+          "PI_95_Coverage_Pct": 100.0
+        }
+      ]
+    },
+    {
+      "id": "Q47",
+      "file": "09_forecast_validation.sql",
+      "description": "Experimental 8-week post-cutoff horizon summary",
+      "status": "PASS",
+      "row_count": 3,
+      "cols": [
+        "Target",
+        "Model",
+        "horizon_start",
+        "horizon_end",
+        "weeks",
+        "avg_forecast",
+        "min_lower_95",
+        "max_upper_95"
+      ],
+      "elapsed_ms": 3.52,
+      "sample": [
+        {
+          "Target": "Global Weekly Cases",
+          "Model": "ARIMA(2,1,2) (8w Horizon)",
+          "horizon_start": "2026-12-13T00:00:00.000",
+          "horizon_end": "2027-01-31T00:00:00.000",
+          "weeks": 8,
+          "avg_forecast": 42537.2,
+          "min_lower_95": 0.0,
+          "max_upper_95": 7990981.4
+        },
+        {
+          "Target": "Global Weekly Deaths",
+          "Model": "Moving Average (4w) (8w Horizon)",
+          "horizon_start": "2026-12-13T00:00:00.000",
+          "horizon_end": "2027-01-31T00:00:00.000",
+          "weeks": 8,
+          "avg_forecast": 329.5,
+          "min_lower_95": 0.0,
+          "max_upper_95": 40063.8
+        },
+        {
+          "Target": "India Weekly Cases",
+          "Model": "Naive (8w Horizon)",
+          "horizon_start": "2026-12-13T00:00:00.000",
+          "horizon_end": "2027-01-31T00:00:00.000",
+          "weeks": 8,
+          "avg_forecast": 0.0,
+          "min_lower_95": 0.0,
+          "max_upper_95": 7.8
+        }
+      ]
+    },
+    {
+      "id": "Q48",
+      "file": "09_forecast_validation.sql",
+      "description": "Forecast backtest training vs held-out row integrity check",
+      "status": "PASS",
+      "row_count": 6,
+      "cols": [
+        "Target",
+        "Split",
+        "rows",
+        "min_date",
+        "max_date"
+      ],
+      "elapsed_ms": 2.56,
+      "sample": [
+        {
+          "Target": "Global Weekly Cases",
+          "Split": "Test (Held-Out)",
+          "rows": 26,
+          "min_date": "2026-06-14T00:00:00.000",
+          "max_date": "2026-12-06T00:00:00.000"
+        },
+        {
+          "Target": "Global Weekly Cases",
+          "Split": "Train",
+          "rows": 336,
+          "min_date": "2020-01-05T00:00:00.000",
+          "max_date": "2026-06-07T00:00:00.000"
+        },
+        {
+          "Target": "Global Weekly Deaths",
+          "Split": "Test (Held-Out)",
+          "rows": 26,
+          "min_date": "2026-06-14T00:00:00.000",
+          "max_date": "2026-12-06T00:00:00.000"
+        }
+      ]
+    }
+  ]
+}

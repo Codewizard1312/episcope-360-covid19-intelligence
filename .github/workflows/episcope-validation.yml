@@ -1,0 +1,51 @@
+﻿name: EpiScope 360 Validation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install lightweight CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy scipy statsmodels duckdb lxml pytest
+
+      - name: Python syntax check
+        run: python -m compileall -q src automation tests
+
+      - name: Tableau XML structural validation
+        run: python automation/run_validation.py
+
+      - name: Run automated pytest suite
+        run: python -m pytest -v
+
+      - name: Check oversized files (> 50 MB)
+        run: |
+          bad=$(find . -not -path './.git/*' -type f -size +50M)
+          if [ -n "$bad" ]; then
+            echo "Files exceeding 50MB limit:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "All repository files are under 50MB."
+
+      - name: Secret pattern scan
+        run: |
+          if grep -rnE "(ghp_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z\-_]{35}|AKIA[0-9A-Z]{16})" --exclude-dir=.git --exclude-dir=data .; then
+            echo "Potential secret detected!"
+            exit 1
+          fi
+          echo "No secret patterns detected."

@@ -1,0 +1,85 @@
+{
+  "workbook": "tableau\\EpiScope_360_FINAL.twb",
+  "passed": true,
+  "total_checks": 15,
+  "passed_count": 15,
+  "failed_count": 0,
+  "checks": [
+    {
+      "check": "xml_parses",
+      "status": "PASS",
+      "detail": "Valid XML (378,159 bytes)"
+    },
+    {
+      "check": "no_computed_sort",
+      "status": "PASS",
+      "detail": "Found 0 <computed-sort> tags"
+    },
+    {
+      "check": "no_hardcoded_local_paths",
+      "status": "PASS",
+      "detail": "Bad paths: []"
+    },
+    {
+      "check": "no_stale_usa_action_filter",
+      "status": "PASS",
+      "detail": "Stale filters: []"
+    },
+    {
+      "check": "zero_safe_cfr_formula",
+      "status": "PASS",
+      "detail": "Reported_CFR guards against zero denominator"
+    },
+    {
+      "check": "geographic_roles_correct",
+      "status": "PASS",
+      "detail": "Country_code=ISO3166_2, Country=Name"
+    },
+    {
+      "check": "deaths_format_clean",
+      "status": "PASS",
+      "detail": "New_deaths format=#,##0"
+    },
+    {
+      "check": "worksheet_count",
+      "status": "PASS",
+      "detail": "42 worksheets"
+    },
+    {
+      "check": "dashboard_count",
+      "status": "PASS",
+      "detail": "12 dashboards"
+    },
+    {
+      "check": "original_6_ws_preserved",
+      "status": "PASS",
+      "detail": "Missing: set()"
+    },
+    {
+      "check": "unique_zone_ids",
+      "status": "PASS",
+      "detail": "Duplicates: []"
+    },
+    {
+      "check": "valid_ws_refs",
+      "status": "PASS",
+      "detail": "Invalid refs: []"
+    },
+    {
+      "check": "all_windows_declared",
+      "status": "PASS",
+      "detail": "Missing windows: set()"
+    },
+    {
+      "check": "hyper_paths_resolve",
+      "status": "PASS",
+      "detail": "Missing: []"
+    },
+    {
+      "check": "phone_layout_present",
+      "status": "PASS",
+      "detail": "DB_01 Phone layout preserved"
+    }
+  ],
+  "issues": []
+}

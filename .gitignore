@@ -1,0 +1,37 @@
+﻿# Local backups & recovery artifacts
+backups/
+*.tmp
+*.bak
+
+# Python caches & virtual envs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Logs & runtime captures
+automation/hyper_logs/
+automation/runtime_screenshots/
+*.log
+hyperd*.log
+
+# Large local scratch DB (reproducible via python -m src.data_pipeline)
+data/processed/episcope360.duckdb
+
+# Raw downloaded dumps (reproducible via source URLs in data/README.md)
+data/raw/*.json
+
+# Secrets & OS junk
+.env
+.env.*
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Tableau temp recovery & diagnostic logs
+automation/tableau_logs/
+*.twbr
+~*
+

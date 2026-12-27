@@ -1,0 +1,16 @@
+{
+  "twbx_path": "tableau\\EpiScope_360_FINAL.twbx",
+  "size_bytes": 2170208,
+  "sha256": "0DEB494E6B39C9F2641D1A32B43ECC4DDDDD5C8AD1FCE179F005AC7AC81864E1",
+  "packaged_hyper_count": 7,
+  "entries": [
+    "EpiScope_360_FINAL.twb",
+    "Data/episcope360_who_weekly.hyper",
+    "Data/episcope360_country_stats.hyper",
+    "Data/episcope360_waves.hyper",
+    "Data/episcope360_forecasts.hyper",
+    "Data/episcope360_forecast_metrics.hyper",
+    "Data/episcope360_data_quality.hyper",
+    "Data/episcope360_reporting_coverage.hyper"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "project": "EpiScope 360",
+  "version": "1.0.0",
+  "created_utc": "2026-12-27T08:02:00Z",
+  "known_patterns": [
+    {
+      "pattern_id": "ERR-ORIG-001",
+      "category": "Broken External Data Path",
+      "symptom": "Absolute Windows path C:/Users/Ayush Bhushan/Downloads/WHO-COVID-19-global-data.csv and Desktop Hyper path missing",
+      "root_cause": "Original workbook stored non-portable local user paths",
+      "verified_fix": "Replace with portable relative Hyper extract connections under data/processed/ and package natively into .twbx",
+      "regression_test": "tests/test_tableau_structure.py::test_no_hardcoded_local_paths"
+    },
+    {
+      "pattern_id": "ERR-ORIG-002",
+      "category": "Broken Image Asset",
+      "symptom": "zone id=14 references missing C:/Users/Ayush Bhushan/Downloads/covid 19.jpeg",
+      "root_cause": "Unpackaged local bitmap image path",
+      "verified_fix": "Remove broken local bitmap zone and replace with Midnight Teal native header title banner",
+      "regression_test": "tests/test_tableau_structure.py::test_no_broken_image_paths"
+    },
+    {
+      "pattern_id": "ERR-ORIG-003",
+      "category": "Stale Saved Action Filter",
+      "symptom": "Sheets 1, 3, 4, 4 (2), 6 locked to United States of America via saved Action (Country) filter",
+      "root_cause": "Workbook was saved while Dashboard 1 filter action was selecting USA",
+      "verified_fix": "Clear hardcoded USA member filter so default view displays true Global totals",
+      "regression_test": "tests/test_tableau_structure.py::test_no_stale_usa_action_filter"
+    },
+    {
+      "pattern_id": "ERR-ORIG-004",
+      "category": "Division-by-Zero Mortality Formula",
+      "symptom": "SUM([New_deaths])/SUM([New_cases]) returns NULL/error when denominator is 0",
+      "root_cause": "Missing zero-denominator guard and imprecise measure naming",
+      "verified_fix": "Use IF SUM([New_cases]) > 0 THEN SUM([New_deaths]) / SUM([New_cases]) END and rename to Reported Case-Fatality Ratio",
+      "regression_test": "tests/test_tableau_structure.py::test_zero_safe_cfr_formula"
+    },
+    {
+      "pattern_id": "ERR-ORIG-005",
+      "category": "Misleading Number Format",
+      "symptom": "New_deaths default format forced n#,##0,,.00M causing small death counts to render as 0.00M",
+      "root_cause": "Copied millions format from New_cases onto New_deaths",
+      "verified_fix": "Use #,##0 for New_deaths/Cumulative_deaths and appropriate auto/comma formatting",
+      "regression_test": "tests/test_tableau_structure.py::test_deaths_format_not_forced_millions"
+    },
+    {
+      "pattern_id": "ERR-ORIG-006",
+      "category": "Geographic Role Mismatch",
+      "symptom": "[Country] column assigned semantic-role=[Country].[ISO3166_2] instead of [Country].[Name]",
+      "root_cause": "Country name column misclassified as ISO2 code",
+      "verified_fix": "Set [Country_code] to [Country].[ISO3166_2] and [Country] to [Country].[Name]",
+      "regression_test": "tests/test_tableau_structure.py::test_geographic_roles"
+    },
+    {
+      "pattern_id": "ERR-ENV-001",
+      "category": "Hyper API Sandbox c-ares Init",
+      "symptom": "hyperd.exe exited with 'Failed to initialize c-ares context' inside restricted sandbox",
+      "root_cause": "Sandbox blocks network/DNS socket initialization required by hyperd.exe",
+      "verified_fix": "Execute Hyper API operations outside sandbox with explicit log_dir inside automation/hyper_logs",
+      "regression_test": "tests/test_hyper_extracts.py::test_hyper_extracts_open"
+    },
+    {
+      "pattern_id": "ERR-DATA-001",
+      "category": "Upstream WHO CSV U+FFFD Encoding Corruption",
+      "symptom": "5 country names (BL, CW, CI, RE, TR) contain U+FFFD replacement characters in official WHO CSV",
+      "root_cause": "Upstream encoding artifact in WHO downloadable CSV",
+      "verified_fix": "Apply explicit documented ISO diacritic repair map in src/data_pipeline.py",
+      "regression_test": "tests/test_data_quality.py::test_no_replacement_chars"
+    }
+  ],
+  "repairs_applied": [
+    {
+      "repair_id": "FIX-TWB-001",
+      "timestamp": "2026-12-27T08:11:00Z",
+      "error_code": "D2E8DA72",
+      "symptoms": [
+        "color-palette empty (requires color+)",
+        "worksheet/dashboard/window missing simple-id uuid",
+        "shelf-sort-v2 not inside shelf-sorts / missing IntuitiveSorting manifest",
+        "style-rule map attr='style' not in enumeration"
+      ],
+      "root_cause": "Tableau Desktop 2026.2 strict DTD validation rejected missing wrapper tags and invalid map format attr",
+      "changes": [
+        "Added 8 Midnight Teal <color> swatches inside <color-palette>",
+        "Added <simple-id uuid='...'> to all 42 worksheets, 12 dashboards, and 54 windows",
+        "Wrapped <shelf-sort-v2> inside <shelf-sorts> and added IntuitiveSorting/IntuitiveSorting_SP2 to manifest",
+        "Removed unsupported attr='style' from <style-rule element='map'>",
+        "Added <viewpoints><zoom type='entire-view'/></viewpoints> inside dashboard windows"
+      ],
+      "status": "TESTING_IN_TABLEAU_2026_2"
+    },
+    {
+      "repair_id": "FIX-TWB-002",
+      "timestamp": "2026-12-27T08:13:00Z",
+      "error_code": "D2E8DA72",
+      "symptoms": [
+        "line 4192: enable-sort-zone-taborder not declared on dashboard",
+        "line 4224: button element not allowed in zone content model without feature flag"
+      ],
+      "root_cause": "All 42 worksheets passed DTD validation; only dashboard taborder attribute & custom <button> element remained",
+      "changes": [
+        "Removed undeclared enable-sort-zone-taborder attribute from <dashboard>",
+        "Converted nav bar pills to DTD-valid Midnight Teal <zone type-v2='text'> with active-state highlight"
+      ],
+      "status": "TESTING_IN_TABLEAU_2026_2"
+    },
+    {
+      "repair_id": "FIX-TWB-003",
+      "timestamp": "2026-12-27T08:15:00Z",
+      "error_code": "D2E8DA72",
+      "symptoms": [
+        "zone element not allowed after zone-style inside outer/Phone layout-basic container (12 dashboards + 1 phone layout)"
+      ],
+      "root_cause": "DTD requires <zone-style> to be the final child after all nested <zone> elements",
+      "changes": [
+        "Moved add_zone_style(outer, ...) to after footer child zone",
+        "Moved add_zone_style(do, ...) to after Phone layout child zones"
+      ],
+      "status": "TESTING_IN_TABLEAU_2026_2"
+    },
+    {
+      "repair_id": "FIX-VIZ-001",
+      "timestamp": "2026-12-27T08:17:00Z",
+      "error_code": "VISUAL_POLISH",
+      "symptoms": [
+        "Reported CFR KPI rendered as raw decimal 0.009130 instead of 0.91%",
+        "Map displayed Latitude/Longitude axis labels"
+      ],
+      "root_cause": "Missing Tableau 'p' prefix on percentage format and visible axis on map sheet",
+      "changes": [
+        "Updated percentage formats to Tableau native p0.00% / p0.0% and added cell text-format rule on Reported_CFR KPI",
+        "Hid Latitude/Longitude axis headers on map worksheets"
+      ],
+      "status": "VERIFIED_LIVE"
+    }
+  ]
+}
